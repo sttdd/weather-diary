@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}{{ form_title }} - Погодный дневник{% endblock %}
+{% block content %}
+<section class="panel form-panel">
+    <h2>{{ form_title }}</h2>
+    <form method="post" class="entry-form">
+        <div class="field">
+            <label for="entry_date">Дата</label>
+            <input id="entry_date" type="date" name="entry_date" value="{{ values.get('entry_date', '') }}">
+            {% if errors.entry_date %}<p class="error">{{ errors.entry_date }}</p>{% endif %}
+        </div>
+
+        <div class="field">
+            <label for="city">Город</label>
+            <input id="city" type="text" name="city" maxlength="100" value="{{ values.get('city', '') }}" placeholder="Например, Новосибирск">
+            {% if errors.city %}<p class="error">{{ errors.city }}</p>{% endif %}
+        </div>
+
+        <div class="field">
+            <label for="temperature">Температура, °C</label>
+            <input id="temperature" type="number" step="0.1" name="temperature" value="{{ values.get('temperature', '') }}" placeholder="Например, 18.5">
+            {% if errors.temperature %}<p class="error">{{ errors.temperature }}</p>{% endif %}
+        </div>
+
+        <div class="field">
+            <label for="weather">Погода</label>
+            <select id="weather" name="weather">
+                <option value="">Выберите состояние</option>
+                {% for weather in weather_choices %}
+                    <option value="{{ weather }}" {% if values.get('weather', '') == weather %}selected{% endif %}>{{ weather }}</option>
+                {% endfor %}
+            </select>
+            {% if errors.weather %}<p class="error">{{ errors.weather }}</p>{% endif %}
+        </div>
+
+        <div class="field">
+            <label for="mood">Настроение</label>
+            <input id="mood" type="text" name="mood" maxlength="80" value="{{ values.get('mood', '') }}" placeholder="Например, бодрое">
+            {% if errors.mood %}<p class="error">{{ errors.mood }}</p>{% endif %}
+        </div>
+
+        <div class="field">
+            <label for="note">Заметка</label>
+            <textarea id="note" name="note" rows="5" maxlength="500" placeholder="Короткая заметка о дне">{{ values.get('note', '') }}</textarea>
+            {% if errors.note %}<p class="error">{{ errors.note }}</p>{% endif %}
+        </div>
+
+        <div class="form-actions">
+            <button class="button button-primary" type="submit">{{ submit_label }}</button>
+            <a class="button button-secondary" href="{{ url_for('index') }}">Отмена</a>
+        </div>
+    </form>
+</section>
+{% endblock %}
